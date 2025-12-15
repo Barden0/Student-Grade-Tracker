@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Student Grade Tracker</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <h1>Student Grade Tracker</h1>
+
+  <!-- Student Form -->
+  <form id="studentForm">
+    <label>
+      Student Name:
+      <input type="text" id="studentName">
+    </label>
+
+    <label>
+      Grade:
+      <input type="number" id="studentGrade">
+    </label>
+
+    <button type="submit">Add Student</button>
+  </form>
+
+  <!-- Student List -->
+  <h2>Students</h2>
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Grade</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="studentTable">
+      <!-- students injected here -->
+    </tbody>
+  </table>
+
+  <!-- Average -->
+  <h3>Average Grade: <span id="average">0</span></h3>
+
+  <script src="script.js"></script>
+</body>
+</html>
