@@ -1,5 +1,5 @@
 // Array to store student objects
-let students = [];
+let students = JSON.parse(localStorage.getItem("students")) || [];
 
 // Get DOM elements
 const form = document.getElementById("studentForm");
@@ -7,6 +7,10 @@ const nameInput = document.getElementById("studentName");
 const gradeInput = document.getElementById("studentGrade");
 const tableBody = document.getElementById("studentTable");
 const averageDisplay = document.getElementById("average");
+
+// Load saved students on page load
+renderStudents();
+updateAverage();
 
 // Handle form submission
 form.addEventListener("submit", function (e) {
@@ -34,6 +38,9 @@ form.addEventListener("submit", function (e) {
   };
 
   students.push(student);
+
+  // Save to localStorage
+  localStorage.setItem("students", JSON.stringify(students));
 
   renderStudents();
   updateAverage();
@@ -72,6 +79,10 @@ function renderStudents() {
 // Delete student
 function deleteStudent(id) {
   students = students.filter(student => student.id !== id);
+
+  // Update localStorage after delete
+  localStorage.setItem("students", JSON.stringify(students));
+
   renderStudents();
   updateAverage();
 }
